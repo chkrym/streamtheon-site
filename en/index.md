@@ -23,8 +23,13 @@ The most important thing to know about the Extension is this:
 third party.** The Extension contains no analytics, no usage tracking, and no crash
 reporting of any kind.
 
-The one exception is the settings you create (your lists, hidden items, notification
-settings, and display settings): these may be synced through Chrome's sync feature
+There are, however, two cases in which something you enter or create leaves your device.
+
+First, if you have connected Twitch, the keywords you enter in the "Game title" conditions
+of your filter lists are sent to Twitch to look up the matching category names (see §4).
+
+Second, the settings you create (your lists, hidden items, notification settings, and
+display settings) may be synced through Chrome's sync feature
 (`chrome.storage.sync`) to **your own Google Account**, and carried over to other devices
 where you use Chrome with the same account (see §3). This is done by a mechanism built into
 Chrome, and even then the Developer never receives your data.
@@ -49,11 +54,11 @@ categories defined by the Chrome Web Store.
 | Channels you follow on Twitch and their live streams (channel name, icon, stream title, viewer count, category) | Website content | Twitch API | To display the stream list, sort channels into your lists, calculate the live count shown on the Extension's toolbar icon, and show desktop notifications (see below) | On your device only |
 | Channels you are subscribed to on YouTube, and live or upcoming streams (channel name, icon, video title, thumbnail, scheduled start time, category) | Website content | Pages on youtube.com (see §5) | Same as above | On your device only |
 | Lists you create, hidden-item settings, notification settings (which channels and lists to notify you about, and which upcoming streams to notify you about when they start), and display settings (theme, sort order, view mode) | — (settings you create within the Extension) | Your own actions | To restore your settings the next time you open the Extension, and, when Chrome sync is on, to carry your settings over to your other devices | On your device; also synced to your Google Account when extensions are included in Chrome sync (see §3) |
-| Internal operating state (IDs of videos already seen, timestamps of the last fetch, back-off state when access is rate-limited, the notification baseline (URLs of the live streams seen at the last check), and the settings sync status (such as why the last upload failed)) | — (internal data required to operate) | The Extension itself | To avoid fetching the same information repeatedly and to keep requests to each service to a minimum; to avoid notifying you twice about the same stream; to tell you in the settings screen when syncing is not working | On your device only |
+| Internal operating state (IDs of videos already seen, timestamps of the last fetch, back-off state when access is rate-limited, the Twitch category names that match the keywords in your "Game title" conditions, the notification baseline (URLs of the live streams seen at the last check), and the settings sync status (such as why the last upload failed)) | — (internal data required to operate) | The Extension itself | To avoid fetching the same information repeatedly and to keep requests to each service to a minimum; to avoid notifying you twice about the same stream; to tell you in the settings screen when syncing is not working | On your device only |
 
 The Extension handles no data beyond what is listed above. In particular, it does not read
-your browsing history, your location, anything you type, or the contents of other tabs or
-websites.
+your browsing history, your location, or the contents of other tabs or websites, including
+anything you type there.
 
 ### Desktop notifications
 
@@ -117,12 +122,20 @@ information.
 
 | Destination | Purpose | Authentication |
 | --- | --- | --- |
-| `api.twitch.tv` | Retrieving the channels you follow and their live status | Uses your Twitch access token |
+| `api.twitch.tv` | Retrieving the channels you follow and their live status; looking up the category names that match the keywords in your "Game title" conditions (see below) | Uses your Twitch access token |
 | `id.twitch.tv` | Twitch authorization; validating and revoking the token | Same as above |
 | `www.youtube.com` | Retrieving your subscriptions and their live status (see §5) | Uses your browser's YouTube sign-in state (some requests are unauthenticated) |
 | `i.ytimg.com`, `yt3.ggpht.com` | Displaying YouTube video thumbnails and channel icons | None |
 | `static-cdn.jtvnw.net` | Displaying Twitch stream thumbnails and channel icons | None |
 | `docs.google.com` (feedback form) | Where "Send feedback" in Settings > General takes you | None (only opens when you choose to click it) |
+
+If you have connected Twitch, the keywords you enter in the "Game title" conditions of your
+filter lists are sent to Twitch's category search. This allows keywords entered in Japanese
+to be matched against Twitch's English category names. A keyword is sent when it is newly
+added (by saving a list, importing a settings backup, or syncing settings from another
+device) and again when seven days have passed since it was last looked up; if sending fails,
+it is retried later. The results are stored on your device. Keywords in other conditions and
+list names are not sent. If you have not connected Twitch, nothing is sent.
 
 Images are not downloaded and stored by the Extension; they are loaded directly from each
 service's content delivery network when they are displayed. As a result, opening the
@@ -243,7 +256,8 @@ We use data only to provide the features disclosed in this policy. Specifically,
 of the following:
 
 - Use data for any purpose unrelated to what is disclosed here
-- Transfer, sell, or share data with third parties
+- Transfer, sell, or share data with third parties (other than sending it to the services
+  listed in §4 as needed to provide the features)
 - Use data for advertising or any form of targeting
 - Allow any human, including the Developer, to read the data
 
@@ -284,4 +298,4 @@ For questions about this policy or about how the Extension handles data, please 
 | October 4, 2026 | Added the hash that distinguishes your YouTube account to the stored data, for detecting account switches on YouTube |
 | October 5, 2026 | Renamed the Extension from "Oshi Deck" to "Streamtheon" (no change to how data is handled) |
 | October 6, 2026 | Added upcoming streams to notify you about to the notification settings, following the addition of per-stream notifications ("Notify for this stream") |
-| December 30, 2026 | Added the category to the information obtained from YouTube, now that YouTube stream categories are shown and can be used in list conditions |
+| December 30, 2026 | Added the category to the information obtained from YouTube, now that YouTube stream categories are shown and can be used in list conditions. Added that the keywords in the "Game title" conditions of filter lists are sent to Twitch's search |
