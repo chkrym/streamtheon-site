@@ -8,7 +8,7 @@ lang: en
 authoritative text; if there is any discrepancy between the two, the Japanese version prevails.*
 
 - Effective date: September 12, 2026
-- Last updated: October 6, 2026
+- Last updated: December 30, 2026
 
 ## 1. Introduction
 
@@ -47,7 +47,7 @@ categories defined by the Chrome Web Store.
 | Twitch user ID and login name | Personally identifiable information | Twitch API | To identify whose data to request, and to show the connected account in the settings screen | On your device only |
 | A hash of the value that distinguishes the account currently selected on YouTube (converted so that the original value cannot be recovered; the account ID itself is not stored) | Personally identifiable information | youtube.com pages (§5) | To notice when you switch accounts on YouTube, and rebuild the list from the subscriptions of the account you switched to | On your device only |
 | Channels you follow on Twitch and their live streams (channel name, icon, stream title, viewer count, category) | Website content | Twitch API | To display the stream list, sort channels into your lists, calculate the live count shown on the Extension's toolbar icon, and show desktop notifications (see below) | On your device only |
-| Channels you are subscribed to on YouTube, and live or upcoming streams (channel name, icon, video title, thumbnail, scheduled start time) | Website content | Pages on youtube.com (see §5) | Same as above | On your device only |
+| Channels you are subscribed to on YouTube, and live or upcoming streams (channel name, icon, video title, thumbnail, scheduled start time, category) | Website content | Pages on youtube.com (see §5) | Same as above | On your device only |
 | Lists you create, hidden-item settings, notification settings (which channels and lists to notify you about, and which upcoming streams to notify you about when they start), and display settings (theme, sort order, view mode) | — (settings you create within the Extension) | Your own actions | To restore your settings the next time you open the Extension, and, when Chrome sync is on, to carry your settings over to your other devices | On your device; also synced to your Google Account when extensions are included in Chrome sync (see §3) |
 | Internal operating state (IDs of videos already seen, timestamps of the last fetch, back-off state when access is rate-limited, the notification baseline (URLs of the live streams seen at the last check), and the settings sync status (such as why the last upload failed)) | — (internal data required to operate) | The Extension itself | To avoid fetching the same information repeatedly and to keep requests to each service to a minimum; to avoid notifying you twice about the same stream; to tell you in the settings screen when syncing is not working | On your device only |
 
@@ -163,10 +163,10 @@ Specifically:
 | --- | --- | --- |
 | `youtube.com/feed/channels` | The list of channels you are subscribed to | Uses your browser's cookies (signed-in state) |
 | `youtube.com/feed/subscriptions` | Recent uploads from those channels | Uses your browser's cookies (signed-in state) |
-| `youtube.com/watch?v=...` and similar | Whether an individual video is live or scheduled | None (your signed-in state is not used) |
+| `youtube.com/watch?v=...` and similar | Whether an individual video is live or scheduled, and its category | None (your signed-in state is not used) |
 
 The retrieved pages are parsed on your device to extract channel names, video titles,
-thumbnails, scheduled start times, and similar details. Neither the page contents nor the
+thumbnails, scheduled start times, categories, and similar details. Neither the page contents nor the
 parsed results ever leave your device.
 
 What this approach means in practice:
@@ -284,3 +284,4 @@ For questions about this policy or about how the Extension handles data, please 
 | October 4, 2026 | Added the hash that distinguishes your YouTube account to the stored data, for detecting account switches on YouTube |
 | October 5, 2026 | Renamed the Extension from "Oshi Deck" to "Streamtheon" (no change to how data is handled) |
 | October 6, 2026 | Added upcoming streams to notify you about to the notification settings, following the addition of per-stream notifications ("Notify for this stream") |
+| December 30, 2026 | Added the category to the information obtained from YouTube, now that YouTube stream categories are shown and can be used in list conditions |
